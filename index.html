@@ -1,0 +1,559 @@
+﻿<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0a1a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Für Emma ❤️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ==================== LOADER ==================== -->
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <div class="loader-heart">❤️</div>
+            <p class="loader-text">Wird geladen...</p>
+        </div>
+    </div>
+
+    <!-- ==================== PASSWORT-SCREEN ==================== -->
+    <div class="password-screen" id="passwordScreen">
+        <div class="password-card">
+            <div class="password-heart">💌</div>
+            <h2>Nur für dich, Emma</h2>
+            <p>Bitte gib das Geheimniswort ein, um weiterzugehen.</p>
+            <div class="password-input-group">
+                <input type="password" id="passwordInput" placeholder="Geheimzahl eingeben" autocomplete="off" inputmode="numeric" maxlength="8">
+                <button id="passwordSubmit" type="button">Einloggen</button>
+            </div>
+            <p class="password-hint">Tipp: Das Datum, das alles begonnen hat.</p>
+            <p class="password-error" id="passwordError"></p>
+        </div>
+    </div>
+
+    <!-- ==================== HINTERGRÜNDE ==================== -->
+    <div class="stars" id="stars"></div>
+    <div class="hearts-container" id="heartsContainer"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <!-- ==================== HANDY MENÜ ==================== -->
+    <nav class="navbar" id="navbar">
+        <div class="logo">❤️ Für Emma</div>
+        
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" onclick="closeMenu()">Start</a></li>
+            <li><a href="#letter" onclick="closeMenu()">Brief</a></li>
+            <li><a href="#reasons" onclick="closeMenu()">Was ich liebe</a></li>
+            <li><a href="#timeline" onclick="closeMenu()">Momente</a></li>
+            <li><a href="#gallery" onclick="closeMenu()">Galerie</a></li>
+            <li><a href="#counter" onclick="closeMenu()">Counter</a></li>
+        </ul>
+
+        <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <div class="mobile-menu-overlay" id="mobileOverlay" onclick="closeMenu()"></div>
+
+    <!-- ============================================================ -->
+    <!--                    HERO SECTION (STARTSEITE)                  -->
+    <!-- ============================================================ -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="hero-title">Ich liebe Dich, <span id="secretTrigger">Emma</span></h1>
+            <p class="hero-subtitle">Jeder Moment mit dir ist ein Geschenk ✨</p>
+            <p class="hero-name">Meine Lady Babymaus</p>
+        </div>
+
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="mouse-wheel"></div>
+            </div>
+            <p>Scroll runter</p>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!--                      LIEBESBRIEF                              -->
+    <!-- ============================================================ -->
+    <section id="letter">
+        <h2 class="section-title reveal">Ein Brief an meine Maus 💌</h2>
+        <div class="letter-section">
+            <div class="letter reveal">
+                <h3>Meine süße Baby Maus,</h3>
+                <p>
+                    Seit dem ersten Tag in der Curtius-Klinik, als ich dich gesehen habe,
+                    wusste ich, dass du etwas ganz Besonderes bist. Deine wunderschönen Augen
+                    haben mich sofort in ihren Bann gezogen. Ich konnte kaum glauben,
+                    dass jemand so Perfektes wirklich existiert.
+                    <br><br>
+                    Alles, was wir zusammen erlebt haben – die Gruppentherapien, die
+                    Spaziergänge, die Zigarettenpausen, die tiefen Gespräche und die
+                    kleinen Gesten – hat mir immer mehr gezeigt: Ich liebe dich, Emma.
+                    <br><br>
+                    Du bist mein Zuhause, mein Glück, meine Zukunft. Mit dir möchte ich
+                    ein großes Haus, zwei kleine Mädchen, einen Garten voller Enten,
+                    einen Dackel namens Smootch und ganz viele Katzen. Einfach ein
+                    wunderschönes Leben mit dir. 💖
+                </p>
+                <p class="signature">In Liebe, Dein Henri ✨</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!--              LIEBESBOTSCHAFT + QUIZ                          -->
+    <!-- ============================================================ -->
+    <section id="loveExtras" class="love-extras">
+        <div class="section-title reveal">Besondere Extras 💌</div>
+        <div class="love-extras-grid">
+            <article class="extra-card message-card reveal" data-delay="0">
+                <h3>Gliche Liebesbotschaft</h3>
+                <p id="loveMessageText">Hier erscheint eine kleine Nachricht für dich.</p>
+                <button type="button" id="newLoveMessageBtn" class="quiz-button">Neue Botschaft</button>
+            </article>
+            <article class="extra-card quiz-card reveal" data-delay="1">
+                <div class="quiz-pages">
+                    <div class="quiz-page active" data-page="0">
+                        <p class="quiz-number">Quiz 1 von 5</p>
+                        <div class="quiz-question" data-correct="Klinik">
+                            <p>1. Wo haben wir uns das erste Mal richtig gesehen?</p>
+                            <label><input type="radio" name="quiz0-q1" value="Klinik"> In der Klinik</label>
+                            <label><input type="radio" name="quiz0-q1" value="Park"> Im Park</label>
+                            <label><input type="radio" name="quiz0-q1" value="Strand"> Am Strand</label>
+                        </div>
+                        <div class="quiz-question" data-correct="Rauchpause">
+                            <p>2. Was haben wir als Erstes zusammen gemacht?</p>
+                            <label><input type="radio" name="quiz0-q2" value="Rauchpause"> Eine Rauchpause</label>
+                            <label><input type="radio" name="quiz0-q2" value="Film"> Film schauen</label>
+                            <label><input type="radio" name="quiz0-q2" value="Tanzen"> Tanzen</label>
+                        </div>
+                        <div class="quiz-question" data-correct="Henri">
+                            <p>3. Wer hat zuerst gesagt: „Ich liebe dich“?</p>
+                            <label><input type="radio" name="quiz0-q3" value="Henri"> Henri</label>
+                            <label><input type="radio" name="quiz0-q3" value="Emma"> Emma</label>
+                            <label><input type="radio" name="quiz0-q3" value="Niemand"> Niemand</label>
+                        </div>
+                        <button type="button" class="quiz-next-btn">Antwort prüfen</button>
+                        <div class="quiz-result"></div>
+                    </div>
+                    <div class="quiz-page" data-page="1">
+                        <p class="quiz-number">Quiz 2 von 5</p>
+                        <div class="quiz-question" data-correct="Geburtstag">
+                            <p>1. Was feiern wir am liebsten zusammen?</p>
+                            <label><input type="radio" name="quiz1-q1" value="Geburtstag"> Geburtstage</label>
+                            <label><input type="radio" name="quiz1-q1" value="Kino"> Kino</label>
+                            <label><input type="radio" name="quiz1-q1" value="Spaziergang"> Spaziergänge</label>
+                        </div>
+                        <div class="quiz-question" data-correct="Gute Nacht|Medikamente">
+                            <p>2. Welches Ritual gehört zu unserem Alltag?</p>
+                            <label><input type="radio" name="quiz1-q2" value="Gute Nacht"> Gute-Nacht-Nachrichten</label>
+                            <label><input type="radio" name="quiz1-q2" value="Medikamente"> Medikamente zusammen nehmen</label>
+                            <label><input type="radio" name="quiz1-q2" value="Essen"> Essen gehen</label>
+                        </div>
+                        <div class="quiz-question" data-correct="Insta reels schauen|Reden">
+                            <p>3. Was macht uns am liebsten?</p>
+                            <label><input type="radio" name="quiz1-q3" value="Serien schauen"> Serien schauen</label>
+                            <label><input type="radio" name="quiz1-q3" value="Insta reels schauen"> Insta reels schauen</label>
+                            <label><input type="radio" name="quiz1-q3" value="Reden"> Reden</label>
+                        </div>
+                        <button type="button" class="quiz-next-btn">Antwort prüfen</button>
+                        <div class="quiz-result"></div>
+                    </div>
+                    <div class="quiz-page" data-page="2">
+                        <p class="quiz-number">Quiz 3 von 5</p>
+                        <div class="quiz-question" data-correct="Unsere Gespräche">
+                            <p>1. Was bringt uns immer zum Lachen?</p>
+                            <label><input type="radio" name="quiz2-q1" value="Unsere Gespräche"> Unsere Gespräche</label>
+                            <label><input type="radio" name="quiz2-q1" value="Unsere Streits"> Unsere Streits</label>
+                            <label><input type="radio" name="quiz2-q1" value="Unsere Spiele"> Unsere Spiele</label>
+                        </div>
+                        <div class="quiz-question" data-correct="Deine Nähe|Dein Lachen|Deine Worte">
+                            <p>2. Was bedeutet mir am meisten?</p>
+                            <label><input type="radio" name="quiz2-q2" value="Deine Nähe"> Deine Nähe</label>
+                            <label><input type="radio" name="quiz2-q2" value="Dein Lachen"> Dein Lachen</label>
+                            <label><input type="radio" name="quiz2-q2" value="Deine Worte"> Deine Worte</label>
+                        </div>
+                        <div class="quiz-question" data-correct="Gute Nacht|Insta reels schauen">
+                            <p>3. Was ist unser Lieblingsritual, bevor wir schlafen?</p>
+                            <label><input type="radio" name="quiz2-q3" value="Gute Nacht"> Gute Nacht sagen</label>
+                            <label><input type="radio" name="quiz2-q3" value="Insta reels schauen"> Insta reels schauen</label>
+                            <label><input type="radio" name="quiz2-q3" value="Nachrichten"> Nachrichten schreiben</label>
+                        </div>
+                        <button type="button" class="quiz-next-btn">Antwort prüfen</button>
+                        <div class="quiz-result"></div>
+                    </div>
+                    <div class="quiz-page" data-page="3">
+                        <p class="quiz-number">Quiz 4 von 5</p>
+                        <div class="quiz-question" data-correct="Herz|Blume">
+                            <p>1. Welches kleine Zeichen zeigt mir deine Liebe?</p>
+                            <label><input type="radio" name="quiz3-q1" value="Herz"> Herzchen</label>
+                            <label><input type="radio" name="quiz3-q1" value="Blume"> Blumen</label>
+                            <label><input type="radio" name="quiz3-q1" value="Song"> Ein Song</label>
+                        </div>
+                        <div class="quiz-question" data-correct="Deine Geduld|Deine Ruhe">
+                            <p>2. Was hilft mir am meisten, wenn ich unsicher bin?</p>
+                            <label><input type="radio" name="quiz3-q2" value="Deine Geduld"> Deine Geduld</label>
+                            <label><input type="radio" name="quiz3-q2" value="Rat"> Dein Rat</label>
+                            <label><input type="radio" name="quiz3-q2" value="Deine Ruhe"> Deine Ruhe</label>
+                        </div>
+                        <div class="quiz-question" data-correct="Zuhause">
+                            <p>3. Was ist unser liebster Ort?</p>
+                            <label><input type="radio" name="quiz3-q3" value="Zuhause"> Zuhause</label>
+                            <label><input type="radio" name="quiz3-q3" value="Park"> Park</label>
+                            <label><input type="radio" name="quiz3-q3" value="Kino"> Kino</label>
+                        </div>
+                        <button type="button" class="quiz-next-btn">Antwort prüfen</button>
+                        <div class="quiz-result"></div>
+                    </div>
+                    <div class="quiz-page" data-page="4">
+                        <p class="quiz-number">Quiz 5 von 5</p>
+                        <div class="quiz-question" data-correct="Ich liebe dich|Ich bin müde">
+                            <p>1. Welche Aussage passt am besten zu uns?</p>
+                            <label><input type="radio" name="quiz4-q1" value="Ich liebe dich"> Ich liebe dich</label>
+                            <label><input type="radio" name="quiz4-q1" value="Bis später"> Bis später</label>
+                            <label><input type="radio" name="quiz4-q1" value="Ich bin müde"> Ich bin müde</label>
+                        </div>
+                        <div class="quiz-question" data-correct="Zuhören">
+                            <p>2. Was gibt uns beide Kraft?</p>
+                            <label><input type="radio" name="quiz4-q2" value="Zuhören"> Zuhören</label>
+                            <label><input type="radio" name="quiz4-q2" value="Kämpfen"> Kämpfen</label>
+                            <label><input type="radio" name="quiz4-q2" value="Warten"> Warten</label>
+                        </div>
+                        <div class="quiz-question" data-correct="Zuhause|Reise">
+                            <p>3. Was wünsche ich uns am meisten?</p>
+                            <label><input type="radio" name="quiz4-q3" value="Zuhause"> Ein schönes Zuhause</label>
+                            <label><input type="radio" name="quiz4-q3" value="Reise"> Eine Reise</label>
+                            <label><input type="radio" name="quiz4-q3" value="Party"> Eine Party</label>
+                        </div>
+                        <button type="button" class="quiz-next-btn">Antwort prüfen</button>
+                        <div class="quiz-result"></div>
+                    </div>
+                </div>
+                <button type="button" id="quizResetBtn" class="quiz-button">Quiz wiederholen</button>
+            </article>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!--         WAS MIR AN DIR GEFÄLLT (6 persönliche Karten)         -->
+    <!-- ============================================================ -->
+    <section id="reasons">
+        <h2 class="section-title reveal">Was mir an dir gefällt 💕</h2>
+        <div class="reasons-grid">
+            <div class="reason-card reveal" data-delay="0">
+                <span class="emoji">😊</span>
+                <h3>Dein Lächeln</h3>
+                <p>Wenn du lächelst, wirkt alles gleich viel leichter und schöner.</p>
+            </div>
+            <div class="reason-card reveal" data-delay="1">
+                <span class="emoji">🧘‍♀️</span>
+                <h3>Deine Geduld</h3>
+                <p>Du gibst mir ein Gefühl von Ruhe, Sicherheit und Vertrauen.</p>
+            </div>
+            <div class="reason-card reveal" data-delay="2">
+                <span class="emoji">💬</span>
+                <h3>Unsere Gespräche</h3>
+                <p>Mit dir kann ich über alles reden und trotzdem immer ein bisschen mehr fühlen.</p>
+            </div>
+            <div class="reason-card reveal" data-delay="3">
+                <span class="emoji">💊📱</span>
+                <h3>Die kleinen Rituale</h3>
+                <p>Medis nehmen und Instan. Kleine Dinge, die uns zeigen, wie sehr wir uns wirklich mögen.</p>
+            </div>
+            <div class="reason-card reveal" data-delay="4">
+                <span class="emoji">👀</span>
+                <h3>Der gemeinsame Blick</h3>
+                <p>Wenn wir uns ansehen und trotzdem nicht viel sagen müssen, weil alles schon klar ist.</p>
+            </div>
+            <div class="reason-card reveal" data-delay="5">
+                <span class="emoji">🏡</span>
+                <h3>Die Zukunft</h3>
+                <p>Mit dir sieht alles nach mehr aus – nach Liebe, nach Zuhause und nach einem schönen Leben.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!--                      TIMELINE – UNSERE MOMENTE                 -->
+    <!-- ============================================================ -->
+    <section id="timeline">
+        <h2 class="section-title reveal">Unsere Momente 💫</h2>
+        <div class="timeline">
+            <div class="timeline-item reveal">
+                <div class="timeline-content">
+                    <div class="timeline-image">
+                        <img src="bilder/timeline/timeline-1-erster-tag.jpg" alt="Beispielbild timeline-1-erster-tag.jpg" onerror="this.style.display='none'; this.parentElement.classList.add('no-image')">
+                        <div class="timeline-image-placeholder">📸 Beispielbild: timeline-1-erster-tag.jpg</div>
+                    </div>
+                    <h3>Der erste Tag in der Curtius-Klinik</h3>
+                    <p class="date">25.06.2025</p>
+                    <p>Wir waren zusammen in der Curtius-Klinik in Malente wegen unserer Psyche. An diesem Tag habe ich dich zum ersten Mal gesehen und dachte sofort: „Wow, du bist so wunderschön.“ Deine Augen haben mich direkt fasziniert.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-content">
+                    <div class="timeline-image">
+                        <img src="bilder/timeline/timeline-2-verbindung.jpg" alt="Beispielbild timeline-2-verbindung.jpg" onerror="this.style.display='none'; this.parentElement.classList.add('no-image')">
+                        <div class="timeline-image-placeholder">📸 Beispielbild: timeline-2-verbindung.jpg</div>
+                    </div>
+                    <h3>Die erste echte Verbindung</h3>
+                    <p class="date">1–2 Tage später</p>
+                    <p>Wir hatten zusammen Gruppentherapie und ich habe mehr über dich erfahren. Ich dachte immer, du bist so wunderschön, so lieb und sympathisch und einfach perfekt. Ich habe dich oft angesehen, obwohl ich dachte, du schaust mich vielleicht gar nicht an.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-content">
+                    <div class="timeline-image">
+                        <img src="bilder/timeline/timeline-3-gespraeche.jpg" alt="Beispielbild timeline-3-gespraeche.jpg" onerror="this.style.display='none'; this.parentElement.classList.add('no-image')">
+                        <div class="timeline-image-placeholder">📸 Beispielbild: timeline-3-gespraeche.jpg</div>
+                    </div>
+                    <h3>Wir haben uns verstanden</h3>
+                    <p class="date">Die ersten Gespräche</p>
+                    <p>Am Anfang war es etwas holprig, aber wir sind immer öfter draußen rauchen gegangen, haben geredet, gelacht und uns immer besser verstanden. Wir sind oft spazieren gegangen und haben viel über alles gesprochen.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-content">
+                    <div class="timeline-image">
+                        <img src="bilder/timeline/timeline-4-jacke.jpg" alt="Beispielbild timeline-4-jacke.jpg" onerror="this.style.display='none'; this.parentElement.classList.add('no-image')">
+                        <div class="timeline-image-placeholder">📸 Beispielbild: timeline-4-jacke.jpg</div>
+                    </div>
+                    <h3>Die Jacke und die Erkenntnis</h3>
+                    <p class="date">Ein besonderer Moment</p>
+                    <p>Ich habe dir einmal meine Jacke gegeben, weil dir kalt war. Du erinnerst dich leider nicht mehr daran, aber für mich war das ein kleiner Moment, der viel gesagt hat. Ab diesem Zeitpunkt habe ich wirklich gespürt: „Ich liebe dieses Mädchen.“</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-content">
+                    <div class="timeline-image">
+                        <img src="bilder/timeline/timeline-5-nach-klinik.jpg" alt="Beispielbild timeline-5-nach-klinik.jpg" onerror="this.style.display='none'; this.parentElement.classList.add('no-image')">
+                        <div class="timeline-image-placeholder">📸 Beispielbild: timeline-5-nach-klinik.jpg</div>
+                    </div>
+                    <h3>Wir haben uns immer öfter getroffen</h3>
+                    <p class="date">Nach der Klinik</p>
+                    <p>Auch nach der Klinik haben wir uns immer mehr gesehen und viel zusammen gemacht. Ich hatte immer Angst, du könntest nichts für mich empfinden – vor allem wegen des Altersunterschieds. Aber wir haben uns einfach gut verstanden.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-content">
+                    <div class="timeline-image">
+                        <img src="bilder/timeline/timeline-6-texas-satz.jpg" alt="Beispielbild timeline-6-texas-satz.jpg" onerror="this.style.display='none'; this.parentElement.classList.add('no-image')">
+                        <div class="timeline-image-placeholder">📸 Beispielbild: timeline-6-texas-satz.jpg</div>
+                    </div>
+                    <h3>Der Satz, der alles verändert hat</h3>
+                    <p class="date">23.12.2025</p>
+                    <p>Ein Tag bevor du nach Texas geflogen bist, hast du mir geschrieben: „Henri, ist da was zwischen uns oder bilde ich mir das ein?“ Das war der Moment, in dem alles richtig ins Rollen gekommen ist.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-content">
+                    <div class="timeline-image">
+                        <img src="bilder/timeline/timeline-7-mehr-zeit.jpg" alt="Beispielbild timeline-7-mehr-zeit.jpg" onerror="this.style.display='none'; this.parentElement.classList.add('no-image')">
+                        <div class="timeline-image-placeholder">📸 Beispielbild: timeline-7-mehr-zeit.jpg</div>
+                    </div>
+                    <h3>Mehr Zeit, mehr Nähe</h3>
+                    <p class="date">Danach</p>
+                    <p>Als du wieder da warst, haben wir uns noch öfter getroffen, viel geredet und unsere Verbindung wurde immer stärker. Irgendwann hatten wir unseren ersten Kuss, dann das erste Mal Sex und irgendwann wurde alles klarer.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-content">
+                    <div class="timeline-image">
+                        <img src="bilder/timeline/timeline-8-zukunft.jpg" alt="Beispielbild timeline-8-zukunft.jpg" onerror="this.style.display='none'; this.parentElement.classList.add('no-image')">
+                        <div class="timeline-image-placeholder">📸 Beispielbild: timeline-8-zukunft.jpg</div>
+                    </div>
+                    <h3>Offiziell zusammen</h3>
+                    <p class="date">22.02.2026</p>
+                    <p>Am 22.02.2026 sind wir offiziell zusammen gekommen. Seitdem bedeutest du mir unglaublich viel und ich liebe dich bis heute noch genauso stark.</p>
+                    <h3 style="margin-top: 15px;">Die Zukunft</h3>
+                    <p>Ich stelle mir eine wunderschöne Zukunft mit dir vor: ein großes Haus, zwei kleine Mädchen, einen schönen Garten, einen Dackel namens Smootch, ganz viele Enten und ein paar Katzen – einfach ein wirklich schönes Leben.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!--                     GALERIE (Bilder & Videos)                -->
+    <!-- ============================================================ -->
+    <section id="gallery">
+        <h2 class="section-title reveal">Unsere Erinnerungen 📸</h2>
+        <div class="gallery-filters reveal">
+            <button class="filter-btn active" data-type="all" onclick="filterGallery('all', event)">Alle</button>
+            <button class="filter-btn" data-type="bild" onclick="filterGallery('bild', event)">Bilder</button>
+            <button class="filter-btn" data-type="video" onclick="filterGallery('video', event)">Videos</button>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item reveal" data-type="bild">
+                <img src="bilder/galerie/galerie-1.jpg" alt="Beispielbild galerie-1.jpg" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                <div class="gallery-placeholder">📸<br><small>Beispielbild: galerie-1.jpg</small></div>
+                <div class="gallery-overlay">
+                    <span class="overlay-text">Unsere Momente</span>
+                    <span class="overlay-date">Unsere Momente</span>
+                </div>
+            </div>
+            <div class="gallery-item reveal" data-type="bild">
+                <img src="bilder/galerie/galerie-2.jpg" alt="Beispielbild galerie-2.jpg" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                <div class="gallery-placeholder">🌅<br><small>Beispielbild: galerie-2.jpg</small></div>
+                <div class="gallery-overlay">
+                    <span class="overlay-text">Unsere Momente</span>
+                    <span class="overlay-date">Unsere Momente</span>
+                </div>
+            </div>
+            <div class="gallery-item reveal" data-type="bild">
+                <img src="bilder/galerie/galerie-3.jpg" alt="Beispielbild galerie-3.jpg" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                <div class="gallery-placeholder">🏖️<br><small>Beispielbild: galerie-3.jpg</small></div>
+                <div class="gallery-overlay">
+                    <span class="overlay-text">Unsere Momente</span>
+                    <span class="overlay-date">Unsere Momente</span>
+                </div>
+            </div>
+            <div class="gallery-item reveal" data-type="bild">
+                <img src="bilder/galerie/galerie-4.jpg" alt="Beispielbild galerie-4.jpg" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                <div class="gallery-placeholder">🎄<br><small>Beispielbild: galerie-4.jpg</small></div>
+                <div class="gallery-overlay">
+                    <span class="overlay-text">Unsere Momente</span>
+                    <span class="overlay-date">Unsere Momente</span>
+                </div>
+            </div>
+            <div class="gallery-item reveal" data-type="bild">
+                <img src="bilder/galerie/galerie-5.jpg" alt="Beispielbild galerie-5.jpg" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                <div class="gallery-placeholder">🎂<br><small>Beispielbild: galerie-5.jpg</small></div>
+                <div class="gallery-overlay">
+                    <span class="overlay-text">Unsere Momente</span>
+                    <span class="overlay-date">Unsere Momente</span>
+                </div>
+            </div>
+            <div class="gallery-item reveal" data-type="bild">
+                <img src="bilder/galerie/galerie-6.jpg" alt="Beispielbild galerie-6.jpg" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                <div class="gallery-placeholder">💑<br><small>Beispielbild: galerie-6.jpg</small></div>
+                <div class="gallery-overlay">
+                    <span class="overlay-text">Unsere Momente</span>
+                    <span class="overlay-date">Unsere Momente</span>
+                </div>
+            </div>
+            <div class="gallery-item video-item reveal" data-type="video">
+                <video src="videos/video-1.mp4" poster="bilder/galerie/galerie-1.jpg" muted playsinline webkit-playsinline x5-playsinline preload="metadata" controls onloadedmetadata="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                    Ihr Browser unterstützt dieses Video nicht.
+                </video>
+                <div class="gallery-placeholder">🎬<br><small>video-1.mp4</small></div>
+                <div class="gallery-overlay">
+                    <span class="overlay-text">Unsere Momente</span>
+                    <span class="overlay-date">Unsere Momente</span>
+                </div>
+                <div class="play-icon">▶</div>
+            </div>
+        </div>
+    </section>
+
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+        <button class="lightbox-prev" onclick="navigateLightbox(-1)">‹</button>
+        <button class="lightbox-next" onclick="navigateLightbox(1)">›</button>
+        <div class="lightbox-content" id="lightboxContent"></div>
+        <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+
+    <!-- ============================================================ -->
+    <!--                    BEZIEHUNGS-COUNTER                        -->
+    <!-- ============================================================ -->
+    <section class="counter-section" id="counter">
+        <h2 class="section-title reveal">Unsere gemeinsame Zeit ⏰</h2>
+        <p class="reveal counter-since">Zusammen seit dem 22. Februar 2026</p>
+        <div class="counter-display reveal">
+            <div class="counter-box">
+                <div class="number" id="days">0</div>
+                <div class="label">Tage</div>
+            </div>
+            <div class="counter-box">
+                <div class="number" id="hours">0</div>
+                <div class="label">Stunden</div>
+            </div>
+            <div class="counter-box">
+                <div class="number" id="minutes">0</div>
+                <div class="label">Minuten</div>
+            </div>
+            <div class="counter-box">
+                <div class="number" id="seconds">0</div>
+                <div class="label">Sekunden</div>
+            </div>
+        </div>
+        <div class="counter-hearts reveal">
+            <p>Das sind <span id="totalKisses">0</span> mögliche Küsse 😘</p>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!--                    INTERAKTIVES HERZ                         -->
+    <!-- ============================================================ -->
+    <div class="heart-button-container">
+        <button class="heart-button" id="heartBtn">❤️</button>
+        <p class="heart-button-text">Klick mich, Maus! 💖</p>
+        <p class="heart-counter">Schon <span id="clickCount">0</span> mal gedrückt!</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <!--                         FOOTER                               -->
+    <!-- ============================================================ -->
+    <footer>
+        <p class="footer-text">Für immer und ewig ❤️</p>
+        <p class="footer-name">Dein Henri für Emma (Lady Babymaus)</p>
+        <div class="footer-hearts">💖 💕 💗 💓 💝</div>
+    </footer>
+
+    <div class="secret-note" id="secretNote">
+        <p>Wenn ich an unsere gemeinsame Zukunft denke, ist der beste Teil daran, dass du immer an meiner Seite bist. Egal wie chaotisch mein Tag war, bei dir komm ich endlich mal zur Ruhe. Danke, dass du da bist, meine Baby Maus.</p>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="musik/Romantic music sound effect.mp4" type="audio/mp4">
+    </audio>
+
+    <button class="music-toggle" id="musicToggle" title="Musik an/aus">
+        <div class="music-bars paused" id="musicBars">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+    </button>
+
+    <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+    <button class="settings-toggle" id="settingsToggle" title="Bearbeiten"></button>
+    <div class="settings-panel" id="settingsPanel">
+        <div class="settings-header">
+            <span>Einstellungen</span>
+            <button class="settings-close" id="settingsClose">✕</button>
+        </div>
+        <div class="settings-body">
+            <label>
+                <input type="checkbox" id="editModeToggle">
+                Bearbeitungsmodus aktivieren
+            </label>
+            <p>Aktiviere den Bearbeitungsmodus, um Texte direkt auf der Website zu ändern.</p>
+            <p class="settings-note">Klicke nach dem Bearbeiten außerhalb des Textes, um die Änderungen zu übernehmen.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
